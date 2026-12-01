@@ -171,7 +171,7 @@ def cta(i, n):
     d.text((60, 250), '올해 연말 모임,\n여기서 만나요.', font=font('ExtraBold', 92), fill='white', spacing=14)
     d.text((60, 520), '날짜만 정해졌다면, 3단계면 끝.', font=font('Bold', 42), fill=MINT)
     y = 640
-    for k, (t, s) in enumerate([('지점 선택', '가까운 곳, 인원에 맞는 곳'), ('날짜 · 요금 확인', '남은 날짜와 그날 요금이 바로 보여요'),
+    for k, (t, s) in enumerate([('지점 선택', '가까운 곳, 인원에 맞는 곳'), ('날짜 · 요금 확인', '원하는 날짜의 요금이 바로 보여요'),
                                 ('예약 신청', '승인 후 결제하면 확정')], start=1):
         d.ellipse([60, y, 130, y + 70], fill=GOLD)
         d.text((95, y + 35), str(k), font=font('ExtraBold', 40), fill=GREEN, anchor='mm')
@@ -221,7 +221,7 @@ def build(ctx, which=0):
                  '✔ 빔프로젝터 · 무선 마이크 무료',
                  f"✔ {PEOPLE}명이 모이면 {price_box['head']} ({m}월 월~목·일요일 밤 5시간)", '',
                  '올해 연말 모임, 날짜만 정하면 됩니다.',
-                 '👇 지점별 남은 날짜와 요금은 홈페이지에서 바로 확인하세요.',
+                 '👇 지점별 날짜와 요금은 홈페이지에서 바로 확인하세요.',
                  'islandenoughpartyroom.com (프로필 링크)', '',
                  '🧊 맥주잔 · 와인잔 · 오프너가 준비돼 있고, 얼음은 챙겨 오세요.', '',
                  f"*장소 대관료 기준이며 음식·주류는 별도입니다. 보증금 {cfg['deposit']:,}원은 이용 후 반환되며, "
