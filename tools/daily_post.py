@@ -149,7 +149,10 @@ def card_cover(item, i, n, badge, title, sub):
     bw = int(d.textlength(badge, font=font('Bold', 32))) + 60
     d.rounded_rectangle([60, 760, 60 + bw, 820], radius=30, fill=GOLD)
     d.text((60 + bw // 2, 790), badge, font=font('Bold', 32), fill=GREEN, anchor='mm')
-    d.text((60, 850), title, font=font('ExtraBold', 108), fill='white', spacing=14)
+    size = 108  # 제목이 길면 (예: 크리스마스 파티) 한 줄이 카드 폭에 들어갈 때까지 줄인다
+    while size > 60 and any(d.textlength(ln, font=font('ExtraBold', size)) > W - 120 for ln in title.split('\n')):
+        size -= 4
+    d.text((60, 850), title, font=font('ExtraBold', size), fill='white', spacing=14)
     d.text((60, 1120), sub, font=font('Medium', 38), fill=MINT)
     d.text((60, 1230), '옆으로 넘겨 보세요  →', font=font('SemiBold', 34), fill='white')
     return im
